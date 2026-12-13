@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Shopify offer page, layout option B. Same Belt tokens as index.html. -->
+<title>Shopify speed fixes for small stores | Bhargav Angadi</title>
+<meta name="description" content="I find the three things slowing your Shopify store on phones and fix them in a copy of your theme. From $150, fixed before I start.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://bhargavang.github.io/bhargavang/shopify.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bhargavang.github.io/bhargavang/shopify.html">
+<meta property="og:title" content="Shopify speed fixes for small stores | Bhargav Angadi">
+<meta property="og:description" content="I find the three things slowing your Shopify store on phones and fix them in a copy of your theme. From $150, fixed before I start.">
+<meta property="og:image" content="https://bhargavang.github.io/bhargavang/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="only light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
+<meta name="theme-color" content="#efe7dc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: only light; --ease: cubic-bezier(.2, .7, .2, 1); --gutter: clamp(16px, 4vw, 48px); --bg:#efe7dc; --paper:#f9f5ef; --stone:#e2d5c3; --ink:#22314f; --muted:#5f6577; --faint:#62687b; --line:rgba(34,49,79,.13); --accent:#8b5e3c; --accent-deep:#7a5032; --accent-soft:#eadbc8; --live:#4f8a5b; --panel:#22314f; --on-panel:#efe7dc; --on-panel-muted:rgba(239,231,220,.72); --panel-line:rgba(239,231,220,.25); --panel-accent:#d9a77d; --sans:"Figtree",-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --display:"EB Garamond",Georgia,serif; --display-w:400; --bold-w:500; --accent-font:"EB Garamond",Georgia,serif; --r-card:6px; --r-tag:4px; --r-btn:6px; --r-mark:6px; --r-panel:8px; --r-sm:6px; --r-md:8px; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img, video { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { margin: 0; }
+  .wrap { max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); }
+  .label { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
+  .brand i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-mark); background: var(--accent); color: #fff; font-style: normal; font-size: 13px; letter-spacing: .02em; }
+  .nav nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 30px); }
+  .nav nav a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .nav nav a:hover { color: var(--ink); }
+  .nav .gh { display: inline-flex; color: var(--ink); } .nav .gh svg { width: 19px; height: 19px; }
+  @media (max-width: 520px) { .nav nav a.hide-sm { display: none; } }
+  @media (max-width: 370px) { .nav .wrap { gap: 12px; } .nav nav { gap: 14px; } .brand { gap: 8px; font-size: 15px; line-height: 1.2; } }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: var(--r-btn); font: 600 15px/1 var(--sans); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -14px var(--accent); }
+  .btn.solid { background: var(--accent); color: #fff; }
+  .btn.dark { background: var(--ink); color: var(--bg); }
+  .btn.line { background: transparent; border-color: var(--line); color: var(--ink); }
+  .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-block: 0 40px; font-size: 14px; color: var(--muted); }
+  .foot a { text-decoration: none; } .foot a:hover { color: var(--ink); }
+  .nav nav a.split span { display: inline-block; transition: transform .35s var(--ease); }
+  .nav nav a.split:hover span { transform: translateY(-3px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+  section { padding-block: clamp(72px, 9vw, 128px); }
+  .h2 { font-family: var(--display); font-weight: var(--display-w); font-size: clamp(32px, 4.2vw, 52px); letter-spacing: -.025em; line-height: 1.06; }
+  h1 { font-family: var(--display); font-weight: var(--display-w); letter-spacing: -.03em; line-height: 1.02; text-wrap: balance; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 34em; }
+  .tlink { display: inline-block; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding: 8px 0 2px; }
+  .tlink:hover { color: var(--accent-deep); }
+  .close-panel { padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 64px); border-radius: var(--r-panel); background: var(--panel); color: var(--on-panel); text-align: center; }
+  .close-panel .h2 { max-width: 16ch; margin: 0 auto; }
+  .close-panel p { margin: 16px auto 0; max-width: 32em; color: var(--on-panel-muted); }
+  .close-panel .label { color: var(--on-panel-muted); }
+  .close-panel .btns { justify-content: center; margin-top: 28px; }
+  .close { padding-top: 0; }
+  .shot { border-radius: var(--r-card); overflow: hidden; box-shadow: 0 0 0 1px var(--line); background: var(--stone); }
+  .shot img { width: 100%; height: auto; transition: transform 1.1s var(--ease); }
+  .shot:hover img { transform: scale(1.025); }
+  @media (max-width: 520px) { .btns .btn { width: 100%; } }
+  .nav nav a { padding-block: 11px; }
+  .nav .gh { padding: 12px 4px; }
+  .foot a { display: inline-block; padding-block: 4px; }
+  .hero { padding-block: clamp(56px, 8vw, 120px); }
+  .hero-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 56px; } }
+  .hero h1 { margin-top: 0; font-size: clamp(40px, 5.6vw, 72px); }
+  .hero .lead { margin: 22px 0 0; }
+  .hero .btns { margin-top: 30px; }
+  .price-card { padding: clamp(24px, 3.4vw, 36px); border-radius: var(--r-panel); background: var(--panel); color: var(--on-panel); }
+  .price-card .label { color: var(--on-panel-muted); }
+  .amt { margin: 8px 0 0; font-family: var(--display); font-size: clamp(44px, 5vw, 60px); line-height: 1; color: var(--panel-accent); }
+  .amt-sub { margin: 10px 0 0; color: var(--on-panel-muted); font-size: 15px; }
+  .price-card ul { list-style: none; margin: 22px 0 0; padding: 0; }
+  .price-card li { padding: 12px 0 12px 26px; border-top: 1px solid var(--panel-line); font-size: 15px; color: var(--on-panel-muted); position: relative; }
+  .price-card li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 10px; height: 6px; border-left: 2px solid var(--panel-accent); border-bottom: 2px solid var(--panel-accent); transform: rotate(-45deg); }
+  .price-card strong { color: var(--on-panel); font-weight: 600; }
+  .how { background: var(--paper); border-block: 1px solid var(--line); }
+  .steps { list-style: none; counter-reset: n; margin: 32px 0 0; padding: 0; display: grid; gap: 14px; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1040px) { .steps { grid-template-columns: repeat(5, 1fr); } }
+  .steps li { counter-increment: n; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--bg); }
+  .steps li::before { content: counter(n); display: block; font-family: var(--display); font-size: 34px; line-height: 1; color: var(--accent-deep); }
+  .steps h3 { margin-top: 12px; font-size: 16px; font-weight: 600; }
+  .steps p { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+  .split { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1.1fr 1fr; gap: 56px; } }
+  .proof p { margin: 16px 0 0; color: var(--muted); max-width: 36em; }
+  .faq { padding-top: 0; }
+  .qa { display: grid; gap: 14px; margin-top: 32px; }
+  @media (min-width: 820px) { .qa { grid-template-columns: 1fr 1fr; } }
+  .q { padding: 22px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--paper); }
+  .q h3 { font-size: 17px; font-weight: 600; }
+  .q p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><i>BA</i>Bhargav Angadi</a>
+    <nav aria-label="Main"><a class="hide-sm" href="./">Portfolio</a><a href="#how">How it works</a><a class="hide-sm" href="#faq">Questions</a><a class="gh" href="https://github.com/bhargavang" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div>
+          <h1 id="h1">Shopify speed and mobile fixes for small stores</h1>
+        <p class="lead">I find the three things slowing your store down on phones, fix them in a copy of your theme, and you approve every change before it goes live.</p>
+        <div class="btns"><a class="btn dark" href="mailto:bhargav.angadi@gmail.com?subject=Shopify%20store%20check&amp;body=Store%20link%3A%20">Send me your store link</a><a class="btn line" href="#how">See how it works</a></div>
+      </div>
+      <aside class="price-card" aria-label="Price and what's included">
+        <p class="label">Fixed price</p>
+        <p class="amt">From $150</p>
+        <p class="amt-sub">About £120. You get the exact price in writing before I start.</p>
+        <ul><li><strong>A free 2-minute video.</strong> Your store on a phone, with the three problems I found, before you pay anything.</li><li><strong>The three fixes.</strong> Made in a duplicate theme. For example: images sized for phones, code from old apps removed, or shipping and returns info moved next to Add to cart.</li><li><strong>Before and after numbers.</strong> Mobile PageSpeed scores for your store before and after, so you can see the change.</li><li><strong>30 days of free fixes.</strong> If something I changed needs adjusting after launch, I fix it at no charge.</li></ul>
+      </aside>
+    </div>
+  </section>
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 class="h2" id="how-title">How it works</h2>
+      <ol class="steps"><li><h3>Send your store link</h3><p>Email me the link. Nothing else needed yet.</p></li><li><h3>Get your video</h3><p>Within two working days: the three problems, shown on a phone.</p></li><li><h3>Agree the price</h3><p>A fixed price in writing. You pay half to start, by PayPal or Wise.</p></li><li><h3>Add me as a collaborator</h3><p>From your Shopify admin. I never need your password.</p></li><li><h3>Approve and go live</h3><p>You preview the fixed copy, approve it, and I publish. Then you pay the rest.</p></li></ol>
+    </div>
+  </section>
+  <section class="proof" aria-labelledby="proof-title">
+    <div class="wrap split">
+      <div class="shot"><img src="img/kora-threads.webp" srcset="img/kora-threads-800.webp 800w, img/kora-threads.webp 1600w" sizes="(min-width: 900px) 560px, 92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Kora Threads Shopify theme: home page of a demo handmade clothing brand"></div>
+      <div>
+        <h2 class="h2" id="proof-title">My Shopify work</h2>
+        <p>Kora Threads is a Shopify theme I built on Dawn for a demo clothing brand. Product pages answer the usual questions before checkout, with a size guide and fabric and care details, and phones load a 90 KB hero image instead of 280 KB.</p>
+        <a class="tlink" href="https://github.com/bhargavang/kora-threads-theme" target="_blank" rel="noopener noreferrer">See the theme code →</a>
+      </div>
+    </div>
+  </section>
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 class="h2" id="faq-title">Questions store owners ask</h2>
+      <div class="qa"><div class="q"><h3>Do you need my password?</h3><p>No. You add me as a collaborator from your Shopify admin and remove me when we are done.</p></div><div class="q"><h3>Can this break my live store?</h3><p>I work in a copy of your theme. Your live store stays as it is until you approve the changes and I publish them.</p></div><div class="q"><h3>What if I only want the video?</h3><p>Keep it. It is free, and you are welcome to make the fixes yourself.</p></div><div class="q"><h3>When are you available?</h3><p>I work on stores in my evenings in India, which is your afternoon in the UK and your morning on the US East Coast.</p></div></div>
+    </div>
+  </section>
+  <section class="close" aria-labelledby="close-title">
+    <div class="wrap">
+      <div class="close-panel">
+        <h2 class="h2" id="close-title">Send me your store link</h2>
+        <p>You get a 2-minute video of the three things slowing your store on phones. If you would rather fix them yourself, that is fine too.</p>
+        <div class="btns"><a class="btn solid" href="mailto:bhargav.angadi@gmail.com?subject=Shopify%20store%20check&amp;body=Store%20link%3A%20">Email my store link</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Bhargav Angadi</span><span><a href="./">Portfolio</a> · <a href="https://github.com/bhargavang" target="_blank" rel="noopener noreferrer">GitHub</a></span></div></footer>
+</body>
+</html>

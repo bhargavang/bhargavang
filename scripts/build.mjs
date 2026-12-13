@@ -168,7 +168,7 @@ writeFileSync(join(ROOT, 'site', '.nojekyll'), '');
 if (existsSync(CONFIG.portfolioSource)) {
   const from = dirname(CONFIG.portfolioSource);
   copyFileSync(CONFIG.portfolioSource, join(ROOT, 'site', 'index.html'));
-  for (const f of ['main.js', 'og.jpg']) { // the page's script and its link-preview image
+  for (const f of ['main.js', 'og.jpg', 'shopify.html']) { // the page's script, its link-preview image and the Shopify offer page
     if (existsSync(join(from, f))) copyFileSync(join(from, f), join(ROOT, 'site', f));
   }
   for (const dir of ['img', 'video']) { // project screenshots and screen recordings; each replaced as a whole

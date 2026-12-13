@@ -120,6 +120,7 @@
   .icons a { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: var(--paper); transition: background .2s, color .2s, border-color .2s; }
   .icons a:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
   .icons svg { width: 15px; height: 15px; }
+  .card .proof { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--accent-deep); max-width: 52ch; }
   .card > p { margin: 8px 0 0; font-size: 15px; color: var(--muted); max-width: 52ch; }
   button.more { display: inline-block; margin-top: 14px; padding: 0 0 2px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
 
@@ -146,6 +147,7 @@
   .contact-panel p { margin: 20px auto 0; max-width: 32em; color: var(--on-panel-muted); }
   .contact-panel .btns { justify-content: center; margin-top: 32px; }
   .contact-panel .label { color: var(--on-panel-muted); }
+  .contact-panel p.agency { margin-top: 10px; font-size: 14px; }
   .contact-panel .btn.line { color: var(--on-panel); border-color: var(--panel-line); }
   .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-block: 0 40px; font-size: 14px; color: var(--muted); }
   .foot a { text-decoration: none; } .foot a:hover { color: var(--ink); }
@@ -260,6 +262,19 @@
   @keyframes spin3d { from { transform: rotateX(-5deg) rotateY(0); } to { transform: rotateX(-5deg) rotateY(-360deg); } }
   @media (max-width: 760px) { .icons-r { height: 250px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); } .icons-r .tc { --z: 250px; } .icons-r .ring { width: 92px; height: 112px; } .icons-r .tc svg { width: 30px; height: 30px; } .icons-r .tc span { font-size: 11.5px; } }
 
+
+  .prices { padding-block: clamp(80px, 10vw, 140px); }
+  .pr-head h2 { margin-top: 0; font-family: var(--display); font-weight: var(--display-w); font-size: clamp(34px, 4.4vw, 56px); letter-spacing: -.025em; line-height: 1.05; }
+  .pr-sub { margin: 14px 0 0; max-width: 36em; color: var(--muted); }
+  .pa .pr-list { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .pa .pr-list li { display: grid; gap: 6px 32px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 820px) { .pa .pr-list li { grid-template-columns: 1fr 1.6fr auto; align-items: baseline; } }
+  .pa .pr-list h3 { font-family: var(--display); font-weight: var(--display-w); font-size: 26px; letter-spacing: -.015em; }
+  .pa .pr-list p { margin: 0; color: var(--muted); max-width: 46ch; }
+  .pa .pr-amt { font-family: var(--display); font-size: 26px; color: var(--accent-deep); white-space: nowrap; }
+  .pr-link { display: inline-block; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding: 6px 0 2px; }
+  .pr-link:hover { color: var(--accent-deep); }
+  .pr-cta { margin-top: 32px; }
 </style>
 </head>
 <body>
@@ -267,7 +282,7 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><i>BA</i>Bhargav Angadi</a>
-    <nav aria-label="Main"><a href="#work">Work</a><a class="hide-sm" href="#about">About</a><a href="#contact">Contact</a><a class="gh" href="https://github.com/bhargavang" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></nav>
+    <nav aria-label="Main"><a href="#work">Work</a><a class="hide-sm" href="#prices">Prices</a><a class="hide-sm" href="#about">About</a><a href="#contact">Contact</a><a class="gh" href="https://github.com/bhargavang" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></nav>
   </div>
 </header>
 <main id="top">
@@ -301,6 +316,7 @@
   <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>PostgreSQL</li></ul>
   <div class="card-head"><h3>Saffron Table</h3><div class="icons"><a href="https://saffron-table-one.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Saffron Table live site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a href="https://github.com/bhargavang/saffron-table" target="_blank" rel="noopener noreferrer" aria-label="Saffron Table code on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></a></div></div>
   <p>A demo restaurant website with menu, gallery and online table booking. Guest and owner both get an email, and staff manage bookings from an admin page.</p>
+  <p class="proof">Lighthouse on mobile: 90–99 for speed, 100 for accessibility</p>
   <button class="more" type="button" data-open="d-saffron">View project details →</button>
 </article>
 <article class="card reveal" data-open="d-caredesk">
@@ -308,6 +324,7 @@
   <ul class="tags"><li>Java</li><li>Spring Boot</li><li>React</li><li>PostgreSQL</li><li>Docker</li></ul>
   <div class="card-head"><h3>CareDesk</h3><div class="icons"><a href="https://github.com/bhargavang/caredesk" target="_blank" rel="noopener noreferrer" aria-label="CareDesk code on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></a></div></div>
   <p>Appointment booking for clinics and salons. Customers pick a free slot online, staff run the day from a dashboard, and the database rules out double bookings.</p>
+  <p class="proof">64 automated tests run on every push</p>
   <button class="more" type="button" data-open="d-caredesk">View project details →</button>
 </article>
 <article class="card reveal" data-open="d-kora">
@@ -315,6 +332,7 @@
   <ul class="tags"><li>Shopify</li><li>Liquid</li><li>JavaScript</li><li>CSS</li></ul>
   <div class="card-head"><h3>Kora Threads</h3><div class="icons"><a href="https://github.com/bhargavang/kora-threads-theme" target="_blank" rel="noopener noreferrer" aria-label="Kora Threads code on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></a></div></div>
   <p>A custom Shopify theme for a demo handmade clothing brand, with a size guide, fabric and care details, and an Order on WhatsApp button.</p>
+  <p class="proof">Phones load a 90 KB hero image instead of 280 KB</p>
   <button class="more" type="button" data-open="d-kora">View project details →</button>
 </article>
 <article class="card reveal" data-open="d-budgetx">
@@ -322,11 +340,13 @@
   <ul class="tags"><li>Java</li><li>Spring Cloud</li><li>Kafka</li><li>Redis</li><li>React</li></ul>
   <div class="card-head"><h3>BudgetX</h3><div class="icons"><a href="https://github.com/bhargavang/Budgetx" target="_blank" rel="noopener noreferrer" aria-label="BudgetX code on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></a></div></div>
   <p>Track salary, EMIs and expenses and see what's safe to invest. Spring Boot microservices behind an API gateway, with an installable React app.</p>
+  <p class="proof">5 Spring Boot services behind one API gateway</p>
   <button class="more" type="button" data-open="d-budgetx">View project details →</button>
 </article>
       </div>
     </div>
   </section>
+  <section class="prices pa" id="prices" aria-labelledby="prices-title"><div class="wrap"><div class="pr-head reveal"><h2 id="prices-title">Starting prices</h2><p class="pr-sub">Every job gets a fixed quote in writing before I start. Prices are in US dollars, and UK clients can pay in pounds.</p></div><ul class="pr-list reveal"><li><h3>Shopify speed fixes</h3><p>Three fixes that make your store faster on phones, made in a copy of your theme. <a class="pr-link" href="shopify.html">See what's included →</a></p><span class="pr-amt">from $150</span></li><li><h3>Landing page</h3><p>One page for an ad campaign or a launch, with your tracking set up.</p><span class="pr-amt">from $300</span></li><li><h3>Business website</h3><p>Up to five pages, an enquiry form that reaches your inbox, and the basics for Google.</p><span class="pr-amt">from $750</span></li><li><h3>Agency work</h3><p>Builds and fixes under your agency's name, billed by the hour.</p><span class="pr-amt">$25 an hour</span></li></ul><div class="btns pr-cta reveal"><a class="btn dark" href="mailto:bhargav.angadi@gmail.com?subject=Quote%20request">Ask for a quote</a></div></div></section>
   <section class="skills" aria-labelledby="skills-title">
     <div class="wrap">
       <div class="skills-head reveal"><p class="label">Toolkit</p><h2 id="skills-title">What I build with</h2></div>
@@ -339,6 +359,7 @@
         <p class="label">Contact</p>
         <h2 id="contact-title">Let's build something <em>worth launching.</em></h2>
         <p>Have a project, a role or just an idea? I work remotely with clients anywhere and reply within 24 hours.</p>
+        <p class="agency">Agencies: I also build under your name, with an NDA if you want one, and I never contact your clients.</p>
         <div class="btns"><a class="btn solid" href="mailto:bhargav.angadi@gmail.com?subject=Project%20enquiry">bhargav.angadi@gmail.com</a><button class="btn line" type="button" data-copy="bhargav.angadi@gmail.com">Copy email</button></div>
       </div>
     </div>
