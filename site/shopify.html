@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Shopify offer page, layout option B. Same tokens and dark look as index.html. -->
+<!-- Shopify offer page, layout option B. Same tokens and look as index.html. -->
 <title>Shopify speed fixes for small stores | Bhargav Angadi</title>
 <meta name="description" content="I find the three things slowing your Shopify store on phones and fix them in a copy of your theme. From $150, fixed before I start.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
@@ -14,12 +14,12 @@
 <meta property="og:description" content="I find the three things slowing your Shopify store on phones and fix them in a copy of your theme. From $150, fixed before I start.">
 <meta property="og:image" content="https://bhargavang.github.io/bhargavang/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230f1011'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23ff5b2e'>BA</text></svg>">
-<meta name="theme-color" content="#0f1011">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23d9ccb7'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%230a0a0a'>BA</text></svg>">
+<meta name="theme-color" content="#0b0a09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root { color-scheme: only light; --ease: cubic-bezier(.2, .7, .2, 1); --gutter: clamp(16px, 4vw, 48px); --bg:#efe7dc; --paper:#f9f5ef; --stone:#e2d5c3; --ink:#22314f; --muted:#5f6577; --faint:#62687b; --line:rgba(34,49,79,.13); --accent:#8b5e3c; --accent-deep:#7a5032; --accent-soft:#eadbc8; --live:#4f8a5b; --panel:#22314f; --on-panel:#efe7dc; --on-panel-muted:rgba(239,231,220,.72); --panel-line:rgba(239,231,220,.25); --panel-accent:#d9a77d; --sans:"Figtree",-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --display:"EB Garamond",Georgia,serif; --display-w:400; --bold-w:500; --accent-font:"EB Garamond",Georgia,serif; --r-card:6px; --r-tag:4px; --r-btn:6px; --r-mark:6px; --r-panel:8px; --r-sm:6px; --r-md:8px; }
   *, *::before, *::after { box-sizing: border-box; }
@@ -105,21 +105,25 @@
   .q p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
 
 
-  /* ---------- Dark look, same as index.html (2026-12-18) ---------- */
-  :root { color-scheme: dark; --bg:#0f1011; --paper:#17181a; --stone:#1e1f22; --ink:#f3f1ec; --muted:#a9a7a1; --faint:#a9a7a1; --line:rgba(243,241,236,.12); --accent:#ff5b2e; --accent-deep:#ff7a52; --accent-soft:rgba(255,91,46,.12); --live:#ff5b2e; --panel:#17181a; --on-panel:#f3f1ec; --on-panel-muted:#a9a7a1; --panel-line:rgba(243,241,236,.2); --panel-accent:#ff5b2e; --sans:"Archivo",system-ui,sans-serif; --display:"Archivo",system-ui,sans-serif; --display-w:800; --bold-w:700; --accent-font:"Archivo",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; --r-card:12px; --r-tag:999px; --r-btn:999px; --r-mark:8px; --r-panel:18px; }
+  /* ---------- Sand and black look, same as index.html (2026-12-20) ---------- */
+  :root { color-scheme: light; --bg:#d9ccb7; --paper:#e6dccb; --stone:#cbbda5; --ink:#0b0a09; --muted:#4f4639; --faint:#4f4639; --dim:#6b5f4e; --line:rgba(11,10,9,.22); --accent:#0b0a09; --accent-deep:#0b0a09; --accent-soft:#cbbda5; --live:#2c6e49; --panel:#d9ccb7; --on-panel:#0b0a09; --on-panel-muted:#4f4639; --panel-line:rgba(11,10,9,.22); --panel-accent:#6b5f4e; --hov:#2b2723; --r-card:10px; --r-tag:6px; --r-btn:8px; --r-mark:8px; --r-panel:10px; }
+  .nav, .hero, .close, .foot { --bg:#0b0a09; --paper:#171513; --stone:#211e1a; --ink:#e4d9c6; --muted:#a89e8e; --faint:#a89e8e; --dim:#978b78; --line:rgba(228,217,198,.18); --accent:#e4d9c6; --accent-deep:#e4d9c6; --accent-soft:#211e1a; --live:#7cc79a; --panel:#0b0a09; --on-panel:#e4d9c6; --on-panel-muted:#a89e8e; --panel-line:rgba(228,217,198,.18); --panel-accent:#978b78; --hov:#cbbda5; background: var(--bg); color: var(--ink); }
+  .price-card { --bg:#d9ccb7; --paper:#e6dccb; --stone:#cbbda5; --ink:#0b0a09; --muted:#4f4639; --faint:#4f4639; --dim:#6b5f4e; --line:rgba(11,10,9,.22); --accent:#0b0a09; --accent-deep:#0b0a09; --accent-soft:#cbbda5; --live:#2c6e49; --panel:#d9ccb7; --on-panel:#0b0a09; --on-panel-muted:#4f4639; --panel-line:rgba(11,10,9,.22); --panel-accent:#6b5f4e; --hov:#2b2723; }
+  ::selection { background: #0b0a09; color: #d9ccb7; } .hero ::selection, .close ::selection { background: #d9ccb7; color: #0b0a09; } .price-card ::selection { background: #0b0a09; color: #d9ccb7; }
   body { font-size: 17px; }
-  .label { font-family: var(--mono); font-weight: 500; letter-spacing: .12em; }
-  h1, .h2 { font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; }
-  .hero h1 { font-stretch: 112%; font-size: clamp(32px, 5vw, 64px); line-height: .98; }
-  .h2 { font-stretch: 125%; font-size: clamp(30px, 4.6vw, 56px); line-height: .98; }
-  .amt, .steps li::before { font-weight: 800; font-stretch: 118%; color: var(--accent); }
-  .price-card, .close-panel { border: 1px solid var(--line); }
-  .brand i { font-weight: 800; font-stretch: 125%; }
-  .btn { font-weight: 500; }
-  .btn:hover { box-shadow: none; }
-  .btn.dark { border-color: var(--ink); }
-  .btn.dark:hover, .btn.solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn.line:hover { border-color: var(--ink); }
+  .label { font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .brand i { background: var(--ink); color: var(--bg); letter-spacing: 0; }
+  .btn.solid { color: var(--bg); } .btn.line { border-color: var(--dim); } .btn.line:hover { border-color: var(--ink); }
+  .btn:hover { transform: none; box-shadow: none; } .btn.dark:hover, .btn.solid:hover { background: var(--hov); }
+  .hero h1 { font-size: clamp(46px, 6.6vw, 86px); line-height: .98; letter-spacing: -.035em; }
+  .h2 { font-size: clamp(40px, 5.4vw, 70px); line-height: 1; letter-spacing: -.03em; }
+  .how { background: none; border: 0; }
+  .amt { color: var(--ink); }
+  .steps { gap: 32px; } .steps li, .q { padding: 20px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+  .steps li::before { font-size: 44px; } .qa { gap: 32px 56px; }
+  .how, .proof { padding-bottom: 0; } .faq { padding-top: clamp(72px, 9vw, 128px); }
+  .close { padding-top: clamp(72px, 9vw, 128px); } .close-panel { padding: 0; background: none; text-align: left; } .close-panel .h2 { max-width: none; margin: 0; font-size: clamp(46px, 8vw, 108px); line-height: .96; } .close-panel p { margin-inline: 0; } .close-panel .btns { justify-content: flex-start; }
+  .foot .wrap { padding-block: 28px 36px; }
 </style>
 </head>
 <body>
