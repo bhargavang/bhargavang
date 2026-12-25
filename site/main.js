@@ -157,6 +157,43 @@
     show(entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; }));
   }, { rootMargin: '100000px 0px -4% 0px' });
   parts.forEach(function (el) { io.observe(el); });
+
+  // Scroll scenes: projects sliding over each other, and the contact panel growing to the edges
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var contact = document.querySelector('.contact'), foot = document.querySelector('.foot');
+  var clamp = function (n) { return Math.max(0, Math.min(1, n)); };
+  var stick = [], queued = false;
+  var measure = function () {
+    // A card taller than the screen stops when its last line is showing, so nothing in it gets covered unread
+    stick = cards.map(function (c) { return Math.min(nav.offsetHeight, window.innerHeight - c.offsetHeight); });
+    cards.forEach(function (c, i) { c.style.setProperty('--stick', stick[i] + 'px'); });
+    draw();
+  };
+  var draw = function () {
+    queued = false;
+    var vh = window.innerHeight;
+    var box = cards.map(function (c) { return c.getBoundingClientRect(); });
+    var end = contact.getBoundingClientRect().top;
+    cards.forEach(function (c, i) {
+      c.style.setProperty('--e', clamp(1 - (box[i].top - stick[i]) / (vh * .75)).toFixed(4));
+      c.style.setProperty('--c', i < cards.length - 1 ? clamp((box[i].bottom - box[i + 1].top) / box[i].height).toFixed(4) : 0);
+    });
+    contact.style.setProperty('--g', clamp((vh - end) / Math.min(vh * .6, (contact.offsetHeight + foot.offsetHeight) * .85)).toFixed(4));
+  };
+  var ask = function () { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  measure();
+  // A project reached with the Tab key may be under the next one: scroll to where it's on top
+  cards.forEach(function (c, i) {
+    c.addEventListener('focusin', function (e) {
+      if (!e.target.matches(':focus-visible')) return;
+      var before = cards.slice(0, i).reduce(function (h, x) { return h + x.offsetHeight; }, 0);
+      var to = c.parentNode.getBoundingClientRect().top + window.scrollY + before - stick[i];
+      requestAnimationFrame(function () { window.scrollTo({ top: to, behavior: 'instant' }); });
+    });
+  });
   // At the very bottom there is nothing left to scroll, so show whatever remains
   window.addEventListener('scroll', function () {
     if (window.innerHeight + window.scrollY >= root.scrollHeight - 4) show(parts.filter(function (el) { return !el.classList.contains('in'); }));
