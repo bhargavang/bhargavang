@@ -1,4 +1,4 @@
-// For street.js and scroll.js: shape builder, shader helper and camera
+// Shape builder, shader helper and camera, used by lit.js, marble.js and scroll.js
 window.KIT = (() => {
   const lin = h => [16, 8, 0].map(s => (((h >> s) & 255) / 255) ** 2.2);
   let G; // the group being built

@@ -1,4 +1,4 @@
-// Ties the street to the page: scroll position, project text, project buttons, dragging. Stops: 0 name, 1 to 4 projects, 5 drive off.
+// Ties the marble run to the page: scroll position, project text, project buttons, dragging. Stops: 0 name, 1 to 4 projects, 5 the cup.
 // Starts just after the first paint, so building the model never holds up the text
 requestAnimationFrame(() => setTimeout(() => {
   const root = document.documentElement, story = document.querySelector('.story'); if (!story || !root.classList.contains('scene')) return;
@@ -8,7 +8,7 @@ requestAnimationFrame(() => setTimeout(() => {
   const giveUp = () => { const y = scrollY, h = story.offsetHeight; scene = null; root.classList.remove('scene'); if (y > story.offsetTop + h - 10) scrollTo({ top: y - h + story.offsetHeight, behavior: 'instant' }); };
   const copy = story.querySelector('.hero-copy');
   let peek = 0, scene = null, vw = 1, vh = 1, p = 0, yaw = 0, yawTo = 0, tilt = 0, tiltTo = 0, born = 0, bornAt = 0, seen = true, raf = 0, last = 0, stop = -1, sharp = 1, slow = 0;
-  try { scene = window.STREET(canvas); } catch (e) { scene = null; } if (!scene) return giveUp();
+  try { scene = window.MARBLE(canvas); } catch (e) { scene = null; } if (!scene) return giveUp();
   const span = () => (story.offsetHeight - stage.offsetHeight) / LAST, to = () => clamp((scrollY - story.offsetTop) / span(), 0, LAST);
   const size = () => { if (!scene) return; vw = stage.clientWidth; vh = stage.clientHeight; peek = 1 - 2 * (copy.getBoundingClientRect().bottom - story.getBoundingClientRect().top + 14) / vh; const r = Math.min(devicePixelRatio || 1, vw < 760 ? 2 : 1.75, Math.sqrt(4.2e6 / (vw * vh))) * sharp; canvas.width = Math.round(vw * r); canvas.height = Math.round(vh * r); wake(); };
   const draw = now => {
@@ -27,7 +27,7 @@ requestAnimationFrame(() => setTimeout(() => {
   let grab = null; stage.addEventListener('pointerdown', e => { if (!e.button && !e.target.closest('button,a,p,h2')) grab = [e.clientX, yawTo]; });
   addEventListener('pointermove', e => { if (grab) yawTo = clamp(grab[1] - (e.clientX - grab[0]) / vw * 2, -.6, .6); else if (e.pointerType === 'mouse' && !reduce) tiltTo = (.5 - e.clientX / innerWidth) * .1; else return; wake(); }, { passive: true });
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { grab = null; });
-  if (document.fonts) document.fonts.ready.then(size); // the skyline stays below the name and buttons, whatever their height
+  if (document.fonts) document.fonts.ready.then(size); // the track stays below the name and buttons, whatever their height
   addEventListener('scroll', wake, { passive: true }); new ResizeObserver(size).observe(stage); new IntersectionObserver(e => { seen = e[0].isIntersecting; wake(); }).observe(story);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); giveUp(); });
   p = to(); size();

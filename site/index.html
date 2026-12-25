@@ -392,7 +392,7 @@
 
   @media (min-width: 820px) { .contact-panel h2 { max-width: none; font-size: min(9.4vw, 118px); } }
 
-  /* Opening: the name rises while the street comes up behind it */
+  /* Opening: the name rises while the ball rolls in under it */
   .hero .row2 { margin-top: clamp(24px, 3vw, 36px); }
   .hero h1 .ln { display: inline-block; vertical-align: top; overflow: hidden; padding: .06em .06em .26em; margin: -.06em -.06em -.26em; }
   .hero h1 .ln > * { display: inline-block; }
@@ -402,10 +402,10 @@
   @keyframes rise { from { transform: translateY(125%); } }
   @keyframes up { from { opacity: 0; transform: translateY(16px); } }
 
-  /* The street (kit.js, street.js, scroll.js). .story is tall; .story-stage sticks while you scroll through it */
+  /* The marble run (kit.js, lit.js, marble.js, scroll.js). .story is tall; .story-stage sticks while you scroll through it */
   .story { padding: 0; transition: background-color .9s, color .9s; }
   .story .story-stage, .story .step, .story .lift { display: none; }
-  .story-still { display: block; width: min(980px, 100%); height: auto; margin: 0 auto; }
+  .story-still { display: block; width: min(680px, 100%); height: auto; margin: 0 auto; }
   .scene .story-still { display: none; }
   .story { position: relative; --tx: max(var(--gutter), calc((100vw - 1200px) / 2 + var(--gutter))); } .scene .story { height: 600vh; height: 600svh; }
   .scene .story-rail { position: absolute; inset: 0; }
@@ -465,7 +465,7 @@
       <div class="step" data-stop="4"><h2>BudgetX</h2><p>A personal finance app for salary, EMIs and expenses.</p><p class="fact">Every request goes through one gateway, which checks the sign-in and limits each user to 20 a second.</p><button class="btn line" type="button" data-open="d-budgetx">View project details</button></div>
       <div class="lift" role="group" aria-label="Choose a project"><button type="button" data-stop="1"><b>Saffron Table</b><i>1</i></button><button type="button" data-stop="2"><b>CareDesk</b><i>2</i></button><button type="button" data-stop="3"><b>Kora Threads</b><i>3</i></button><button type="button" data-stop="4"><b>BudgetX</b><i>4</i></button></div>
     </div></div>
-    <img class="story-still" src="img/street.webp" width="1280" height="800" alt="A model of a Bangalore street at dusk, with an auto driving past shops named after each project" loading="lazy">
+    <img class="story-still" src="img/marble.webp" width="900" height="800" alt="A wooden marble run: a ball rolls round a copper bowl above small dishes of food" loading="lazy">
   </section>
   <section class="about" id="about" aria-label="About">
     <div class="wrap">
@@ -738,7 +738,8 @@
 </dialog>
 
 <script src="kit.js" defer></script>
-<script src="street.js" defer></script>
+<script src="lit.js" defer></script>
+<script src="marble.js" defer></script>
 <script src="scroll.js" defer></script>
 <script src="main.js" defer></script>
 </body>
