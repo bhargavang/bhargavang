@@ -49,9 +49,7 @@
       }, { threshold: 0.5 });
       cardVideos.forEach(function (v) { vio.observe(v); });
     }
-  } else {
-    cardVideos.forEach(function (v) { v.controls = true; });
-  }
+  } // with reduced motion the cards keep their picture; the video, with controls, is in the project details
 
   // Project detail sheets
   document.querySelectorAll('dialog.case').forEach(function (dlg) {
@@ -147,13 +145,17 @@
     var step = 0;
     els.forEach(function (el) {
       if (el.getBoundingClientRect().bottom > 0) el.style.setProperty('--d', Math.min(step++, 8) * 70 + 'ms');
-      el.classList.add('in'); io.unobserve(el);
+      io.unobserve(el);
+      // Pictures wait until they are downloaded and ready to draw, so they never stutter or uncover an empty box
+      var img = el.matches('.media') && el.querySelector('img');
+      var go = function () { requestAnimationFrame(function () { el.classList.add('in'); }); };
+      if (img && img.decode) img.decode().then(go, go); else el.classList.add('in');
     });
   };
   // The tall top margin counts anything already scrolled past as arrived, so a jump down the page leaves no gaps
   var io = new IntersectionObserver(function (entries) {
     show(entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; }));
-  }, { rootMargin: '100000px 0px -10% 0px' });
+  }, { rootMargin: '100000px 0px -4% 0px' });
   parts.forEach(function (el) { io.observe(el); });
   // At the very bottom there is nothing left to scroll, so show whatever remains
   window.addEventListener('scroll', function () {

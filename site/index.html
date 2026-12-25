@@ -167,21 +167,22 @@
 
   /* Arriving on scroll. main.js adds .rv to each piece and .in when it comes on screen; without it everything just shows. */
   @media screen and (prefers-reduced-motion: no-preference) {
-    .rv { transition: opacity .8s var(--ease) var(--d, 0ms), transform .8s var(--ease) var(--d, 0ms); }
-    .rv:not(.in) { opacity: 0; transform: translateY(28px); }
+    /* Only opacity and transform move here: the graphics chip handles those, so scrolling stays smooth */
+    .rv { --out: cubic-bezier(.33, 1, .68, 1); transition: opacity .9s var(--out) var(--d, 0ms), transform .9s var(--out) var(--d, 0ms); }
+    .rv:not(.in) { opacity: 0; transform: translateY(20px); }
     /* Headings rise out of their own line */
-    h2.rv:not(.in) { opacity: 1; transform: none; }
-    h2.rv .rise { display: block; clip-path: inset(-12% -6% -24% -6%); transition: transform 1s var(--ease) var(--d, 0ms), clip-path 1s var(--ease) var(--d, 0ms); }
-    h2.rv:not(.in) .rise { transform: translateY(70%); clip-path: inset(-12% -6% 100% -6%); }
+    h2.rv:not(.in), .statement.rv:not(.in), .media.rv:not(.in) { opacity: 1; transform: none; }
+    .reveal h2.rv { overflow-y: clip; box-sizing: content-box; padding-bottom: .24em; margin-bottom: -.24em; }
+    h2.rv .rise { display: block; transition: transform 1s var(--out) var(--d, 0ms); }
+    h2.rv:not(.in) .rise { transform: translateY(125%); }
     /* The About text comes in word by word */
-    .statement.rv:not(.in) { opacity: 1; transform: none; }
-    .statement .w { transition: opacity .7s var(--ease) calc(var(--w) * 32ms); }
+    .statement .w { transition: opacity .8s var(--out) calc(var(--w) * 26ms); }
     .statement.rv:not(.in) .w { opacity: 0; }
-    /* Project pictures uncover from the bottom, over their empty frame */
-    .media.rv:not(.in) { opacity: 1; transform: none; }
-    .media .pic { transition: clip-path 1.1s var(--ease) var(--d, 0ms); clip-path: inset(0); }
-    .media.rv:not(.in) .pic { clip-path: inset(100% 0 0 0); }
-    .media.rv:not(.in) .pic img { transform: scale(1.14); }
+    /* Project pictures uncover from the bottom: the frame slides up while the picture inside slides down by the same amount */
+    .media.rv .pic { overflow: hidden; transition: transform 1.1s var(--ease); }
+    .media.rv .pic video { transition: transform 1.1s var(--ease); }
+    .media.rv:not(.in) .pic { transform: translateY(100%); }
+    .card .media.rv:not(.in) .pic > * { transform: translateY(-100%); }
     .media .how { transition: opacity .5s var(--ease) .6s; }
     .media.rv:not(.in) .how { opacity: 0; }
   }
@@ -363,6 +364,18 @@
   .skills { padding-block: clamp(80px, 10vw, 140px); }
   .contact { padding-block: clamp(72px, 9vw, 128px); } .contact-panel { padding: 0; border: 0; } .contact-panel h2 em { color: var(--dim); } .contact-panel .btn.line { border-color: var(--dim); }
   .foot .wrap { padding-block: 28px 36px; }
+  /* One spacing for every section, so there are no big empty stretches between them */
+  :root { --space: clamp(40px, 5vw, 60px); }
+  .about, .prices, .skills, .contact { padding-block: var(--space); }
+  .about { padding-bottom: calc(var(--space) * .8); } .work { padding-bottom: var(--space); }
+  .hero { padding-bottom: 28px; } .hero .wrap { padding-block: clamp(40px, 6vh, 56px) 16px; }
+  .hero .row2 { margin-top: clamp(24px, 3vw, 36px); }
+  .icons-r { height: 262px; margin-top: 0; } .icons-r .ring { margin-top: 48px; }
+  .offers { margin-top: 28px; } .work-head { margin-bottom: 28px; } .pa .pr-list { margin-top: 28px; } .skills-head { margin-bottom: 24px; } .pr-cta { margin-top: 28px; }
+  .pa .pr-list li, .box, .box.note { padding-block: 16px; }
+  .foot .wrap { padding-block: 14px 18px; } .pa .pr-list p { text-wrap: pretty; }
+  @media (min-width: 820px) { .grid { gap: 60px; } }
+  @media (max-width: 760px) { .icons-r { height: 214px; } .icons-r .ring { margin-top: 40px; } }
   @media (min-width: 375px) { .hero h1 { white-space: nowrap; } }
   /* Bigger touch areas; the look stays the same */
   button.more { position: relative; } button.more::after { content: ""; position: absolute; inset: -12px 0; }
