@@ -80,6 +80,7 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // click on the dimmed backdrop
     dlg.addEventListener('close', function () { items.forEach(function (el) { if (el.tagName === 'VIDEO') el.pause(); }); });
     dlg.__open = function () {
+      items.forEach(function (el) { if (el.dataset.poster) el.poster = el.dataset.poster; }); // only downloaded once opened
       dlg.showModal();
       dlg.querySelector('.case-scroll').scrollTop = 0;
       if (slides) { slides.scrollLeft = 0; setCurrent(0); }
@@ -114,10 +115,48 @@
     }
   }
 
+  // Content arrives as you scroll: each piece waits until it is on screen, and pieces that arrive together follow one another
   if (reduce || !('IntersectionObserver' in window)) return;
-  root.classList.add('js');
+  var parts = [];
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    if (el.matches('.statement')) { splitWords(el); parts.push(el); return; }
+    var kids = el.matches('.box') ? el.querySelectorAll('h3, li, p') : el.children;
+    Array.prototype.forEach.call(kids, function (k) {
+      if (k.tagName === 'H2') k.innerHTML = '<span class="rise">' + k.innerHTML + '</span>';
+      parts.push(k);
+    });
+  });
+  parts.forEach(function (el) { el.classList.add('rv'); });
+
+  function splitWords(el) {
+    var n = 0, walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    texts.forEach(function (t) {
+      var frag = document.createDocumentFragment();
+      t.data.split(/(\s+)/).forEach(function (bit) {
+        if (!bit.trim()) { frag.append(bit); return; }
+        var w = document.createElement('span');
+        w.className = 'w'; w.style.setProperty('--w', n++); w.textContent = bit;
+        frag.append(w);
+      });
+      t.replaceWith(frag);
+    });
+  }
+
+  var show = function (els) {
+    var step = 0;
+    els.forEach(function (el) {
+      if (el.getBoundingClientRect().bottom > 0) el.style.setProperty('--d', Math.min(step++, 8) * 70 + 'ms');
+      el.classList.add('in'); io.unobserve(el);
+    });
+  };
+  // The tall top margin counts anything already scrolled past as arrived, so a jump down the page leaves no gaps
   var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    show(entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; }));
+  }, { rootMargin: '100000px 0px -10% 0px' });
+  parts.forEach(function (el) { io.observe(el); });
+  // At the very bottom there is nothing left to scroll, so show whatever remains
+  window.addEventListener('scroll', function () {
+    if (window.innerHeight + window.scrollY >= root.scrollHeight - 4) show(parts.filter(function (el) { return !el.classList.contains('in'); }));
+  }, { passive: true });
 })();

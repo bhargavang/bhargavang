@@ -13,15 +13,26 @@
 <meta property="og:title" content="Shopify speed fixes for small stores | Bhargav Angadi">
 <meta property="og:description" content="I find the three things slowing your Shopify store on phones and fix them in a copy of your theme. From $150, fixed before I start.">
 <meta property="og:image" content="https://bhargavang.github.io/bhargavang/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bhargav Angadi, software engineer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23d9ccb7'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%230a0a0a'>BA</text></svg>">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0b0a09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: only light; --ease: cubic-bezier(.2, .7, .2, 1); --gutter: clamp(16px, 4vw, 48px); --bg:#efe7dc; --paper:#f9f5ef; --stone:#e2d5c3; --ink:#22314f; --muted:#5f6577; --faint:#62687b; --line:rgba(34,49,79,.13); --accent:#8b5e3c; --accent-deep:#7a5032; --accent-soft:#eadbc8; --live:#4f8a5b; --panel:#22314f; --on-panel:#efe7dc; --on-panel-muted:rgba(239,231,220,.72); --panel-line:rgba(239,231,220,.25); --panel-accent:#d9a77d; --sans:"Figtree",-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --display:"EB Garamond",Georgia,serif; --display-w:400; --bold-w:500; --accent-font:"EB Garamond",Georgia,serif; --r-card:6px; --r-tag:4px; --r-btn:6px; --r-mark:6px; --r-panel:8px; --r-sm:6px; --r-md:8px; }
+  /* Backup fonts sized to match, so nothing moves when the real ones arrive */
+  @font-face { font-family: "Garamond backup"; src: local("Georgia"); size-adjust: 85.7%; }
+  @font-face { font-family: "Garamond backup"; src: local("Georgia Italic"), local("Georgia-Italic"); font-style: italic; size-adjust: 81.3%; }
+  @font-face { font-family: "Garamond backup 2"; src: local("Times New Roman"), local("TimesNewRomanPSMT"); size-adjust: 93.5%; }
+  @font-face { font-family: "Figtree backup"; src: local("Arial"), local("Roboto"); font-weight: 400 500; size-adjust: 99.8%; }
+  @font-face { font-family: "Figtree backup"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); font-weight: 600; size-adjust: 93.7%; }
+  :root { color-scheme: only light; --ease: cubic-bezier(.2, .7, .2, 1); --gutter: clamp(16px, 4vw, 48px); --bg:#efe7dc; --paper:#f9f5ef; --stone:#e2d5c3; --ink:#22314f; --muted:#5f6577; --faint:#62687b; --line:rgba(34,49,79,.13); --accent:#8b5e3c; --accent-deep:#7a5032; --accent-soft:#eadbc8; --live:#4f8a5b; --panel:#22314f; --on-panel:#efe7dc; --on-panel-muted:rgba(239,231,220,.72); --panel-line:rgba(239,231,220,.25); --panel-accent:#d9a77d; --sans:"Figtree","Figtree backup",-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --display:"EB Garamond","Garamond backup","Garamond backup 2",Georgia,serif; --display-w:400; --bold-w:500; --accent-font:"EB Garamond","Garamond backup","Garamond backup 2",Georgia,serif; --r-card:6px; --r-tag:4px; --r-btn:6px; --r-mark:6px; --r-panel:8px; --r-sm:6px; --r-md:8px; }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
